@@ -41,25 +41,21 @@ try:
     DATABASE_CONNECTED = True
     
 except Exception as e:
-    print(f"❌ PostgreSQL connection failed: {e}")
-    print("\n🔧 Troubleshooting steps:")
-    print("1. Install PostgreSQL: https://www.postgresql.org/download/")
-    print("2. Start PostgreSQL service")
-    print("3. Create database: CREATE DATABASE vizzy_chat;")
-    print("4. Check username/password in .env file")
-    print("5. Ensure PostgreSQL is running on localhost:5432")
-    
-    # Don't fallback - PostgreSQL only
-    engine = None
-    SessionLocal = None
-    DATABASE_CONNECTED = False
-    raise Exception(f"PostgreSQL connection required but failed: {e}")
-    print(f"⚠️  PostgreSQL connection failed: {e}")
-    print("📝 Please ensure PostgreSQL is running and database 'vizzy_chat' exists")
-    print("📝 Default connection: postgresql://postgres:postgres@localhost:5432/vizzy_chat")
-    engine = None
-    SessionLocal = None
-    DATABASE_CONNECTED = False
+    print(f"⚠️ PostgreSQL connection failed: {e}")
+    print("🔄 Falling back to SQLite database (vizzy_chat.db)...")
+    try:
+        sqlite_url = "sqlite:///./vizzy_chat.db"
+        engine = create_engine(sqlite_url, connect_args={"check_same_thread": False})
+        with engine.connect() as conn:
+            pass
+        SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+        DATABASE_CONNECTED = True
+        print("✅ SQLite database connected successfully!")
+    except Exception as sqlite_err:
+        print(f"❌ SQLite fallback failed: {sqlite_err}")
+        engine = None
+        SessionLocal = None
+        DATABASE_CONNECTED = False
 Base = declarative_base()
 
 # Database Models
@@ -103,7 +99,7 @@ class ChatMessage(Base):
     content = Column(Text, nullable=False)
     prompt = Column(Text)  # For image generation prompts
     style = Column(String(50))  # For image generation style
-    image_url = Column(String(500))  # Generated image URL
+    image_url = Column(Text)  # Generated image URL (supports long URLs, base64 data, or static paths)
     generation_type = Column(String(20))  # "text-to-image", "image-to-image"
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     

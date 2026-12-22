@@ -100,3 +100,15 @@ class ChatSessionWithMessages(ChatSession):
     
     class Config:
         from_attributes = True
+
+# LLM Schemas
+class LLMEnhanceRequest(BaseModel):
+    prompt: str
+    style: Optional[str] = "realistic"
+    user_type: Optional[str] = "home"
+
+class LLMChatRequest(BaseModel):
+    message: str
+    style: Optional[str] = "realistic"
+    user_type: Optional[str] = "home"
+    session_id: Optional[int] = None
