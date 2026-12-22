@@ -35,22 +35,28 @@ Vizzy Chat pairs a split-pane React studio with a FastAPI backend to generate im
 <table>
   <tr>
     <td width="50%" align="center">
-      <strong>Empty Studio &amp; Onboarding Canvas</strong><br /><br />
-      <img src="docs/screenshots/welcome-canvas.jpg" alt="Welcome Canvas" width="100%" />
+      <strong>Image Remix Input</strong><br /><br />
+      <img src="docs/screenshots/image-remix.jpg" alt="Image Remix Panel" width="100%" />
     </td>
     <td width="50%" align="center">
-      <strong>Artwork Lightbox &amp; Prompt Inspector</strong><br /><br />
-      <img src="docs/screenshots/artwork-lightbox.jpg" alt="Artwork Lightbox" width="100%" />
+      <strong>Image-to-Image Art Output</strong><br /><br />
+      <img src="docs/screenshots/image-remix-result.jpg" alt="Image-to-Image Art Output" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>Image Remix Panel</strong><br /><br />
-      <img src="docs/screenshots/image-remix.jpg" alt="Image Remix Panel" width="100%" />
+      <strong>Artwork Lightbox &amp; Prompt Inspector</strong><br /><br />
+      <img src="docs/screenshots/artwork-lightbox.jpg" alt="Artwork Lightbox" width="100%" />
     </td>
     <td width="50%" align="center">
+      <strong>Empty Studio &amp; Onboarding Canvas</strong><br /><br />
+      <img src="docs/screenshots/welcome-canvas.jpg" alt="Welcome Canvas" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
       <strong>Authentication &amp; Instant Demo Login</strong><br /><br />
-      <img src="docs/screenshots/auth-modal.jpg" alt="Authentication Modal" width="100%" />
+      <img src="docs/screenshots/auth-modal.jpg" alt="Authentication Modal" width="60%" />
     </td>
   </tr>
 </table>
