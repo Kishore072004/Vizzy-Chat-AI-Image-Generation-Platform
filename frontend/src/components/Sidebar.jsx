@@ -81,30 +81,19 @@ export default function Sidebar({
 
   return (
     <aside className="sidebar">
-      {/* Mode Banner */}
-      <div className="mode-banner" style={{
-        padding: '13px 18px', 
-        background: userType === 'home' 
-          ? 'linear-gradient(135deg, rgba(237, 233, 254, 0.85), rgba(252, 231, 243, 0.72))' 
-          : 'linear-gradient(135deg, rgba(224, 242, 254, 0.85), rgba(209, 250, 229, 0.72))',
-        borderBottom: '1px solid var(--border-color)',
-        fontSize: '0.8rem',
-        flexShrink: 0
-      }}>
-        <div style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <Sparkles size={14} style={{ color: userType === 'home' ? 'var(--accent-purple)' : 'var(--accent-cyan)' }} />
-          {userType === 'home' ? 'Personal Creative Studio' : 'Business Co-Pilot Mode'}
+      {/* Compact Studio Header & Navigation Tabs */}
+      <div className="sidebar-header">
+        <div className="studio-status-strip">
+          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-primary)' }}>
+            <Sparkles size={13} style={{ color: userType === 'home' ? 'var(--accent-purple)' : 'var(--accent-cyan)' }} />
+            {userType === 'home' ? 'Personal Creative Studio' : 'Business Co-Pilot Mode'}
+          </span>
+          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+            {STYLES.find((s) => s.id === selectedStyle)?.label} Style
+          </span>
         </div>
-        <div style={{ color: 'var(--text-secondary)', fontSize: '0.76rem', lineHeight: 1.35 }}>
-          {userType === 'home' 
-            ? 'Express your imagination, feelings, memories, and dreams.' 
-            : 'Craft commercial-ready visuals, product concepts, and marketing art.'}
-        </div>
-      </div>
 
-      {/* Navigation Tabs */}
-      <div className="sidebar-header" style={{ flexShrink: 0, padding: '12px 18px' }}>
-        <div className="tab-nav" style={{ width: '100%' }}>
+        <div className="tab-nav">
           <button 
             className={`tab-item ${activeTab === 'text-to-image' ? 'active' : ''}`}
             onClick={() => setActiveTab('text-to-image')}
@@ -117,14 +106,14 @@ export default function Sidebar({
             onClick={() => setActiveTab('image-to-image')}
           >
             <ImageIcon size={13} />
-            <span>Image to Image</span>
+            <span>Image Remix</span>
           </button>
           <button 
             className={`tab-item tab-llm ${activeTab === 'llm-chat' ? 'active' : ''}`}
             onClick={() => setActiveTab('llm-chat')}
           >
             <Bot size={13} />
-            <span>AI Assistant</span>
+            <span>AI Chat</span>
           </button>
         </div>
       </div>
@@ -134,18 +123,28 @@ export default function Sidebar({
         {messages.length === 0 ? (
           <div className="welcome-card">
             <div className="welcome-orb">
-              <Wand2 size={24} />
+              <Wand2 size={21} />
             </div>
-            <h4 style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)', marginBottom: '6px', fontSize: '1.05rem', fontWeight: 800 }}>
+            <h4 style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)', marginBottom: '5px', fontSize: '1rem', fontWeight: 800 }}>
               Welcome to Vizzy Studio
             </h4>
-            <p style={{ fontSize: '0.8rem', lineHeight: 1.45, color: 'var(--text-secondary)' }}>
-              Pick an artistic style below, type a vivid idea, or upload an image to transform in seconds.
+            <p style={{ fontSize: '0.78rem', lineHeight: 1.45, color: 'var(--text-secondary)' }}>
+              Pick a style below and describe anything — or click a starter idea:
             </p>
             <div className="welcome-chips">
-              <span className="welcome-chip">1024px AI Art</span>
-              <span className="welcome-chip">Style Remix</span>
-              <span className="welcome-chip">Magic Enhance</span>
+              {examplePrompts.slice(0, 3).map((ex, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className="welcome-chip"
+                  onClick={() => {
+                    setActiveTab('text-to-image');
+                    setPrompt(ex);
+                  }}
+                >
+                  "{ex}"
+                </button>
+              ))}
             </div>
           </div>
         ) : (
@@ -157,11 +156,11 @@ export default function Sidebar({
               <div className="bubble-content">
                 <div>{msg.content}</div>
                 {msg.image_url && (
-                  <div style={{ marginTop: '8px', borderRadius: '8px', overflow: 'hidden' }}>
+                  <div style={{ marginTop: '7px', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-color)' }}>
                     <img 
                       src={msg.image_url} 
                       alt="Generated Visual" 
-                      style={{ width: '100%', maxHeight: '160px', objectFit: 'cover', borderRadius: '8px' }} 
+                      style={{ width: '100%', maxHeight: '125px', objectFit: 'cover', display: 'block' }} 
                     />
                   </div>
                 )}
@@ -177,12 +176,9 @@ export default function Sidebar({
 
       {/* Input Studio Container */}
       <div className="input-studio">
-        {/* Style Selection Horizontal Grid */}
-        <div style={{ marginBottom: '10px' }}>
-          <div style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '6px' }}>
-            Artistic Style
-          </div>
-          <div className="styles-grid">
+        {/* Single-Row Style Selection Pill Strip */}
+        <div style={{ marginBottom: '8px' }}>
+          <div className="styles-strip">
             {STYLES.map((st) => {
               const StyleIcon = st.icon;
               return (
@@ -192,7 +188,7 @@ export default function Sidebar({
                   className={`style-card ${selectedStyle === st.id ? 'selected' : ''}`}
                   onClick={() => setSelectedStyle(st.id)}
                 >
-                  <StyleIcon size={13} />
+                  <StyleIcon size={12} />
                   <span>{st.label}</span>
                 </button>
               );
@@ -203,25 +199,10 @@ export default function Sidebar({
         {/* Text to Image Form */}
         {activeTab === 'text-to-image' && (
           <form onSubmit={onGenerateTextToImage} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {/* Quick Presets Horizontal Scroll */}
-            <div className="example-pills-row">
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', flexShrink: 0, fontWeight: 600 }}>Try:</span>
-              {examplePrompts.map((ex, idx) => (
-                <button 
-                  key={idx} 
-                  type="button"
-                  className="pill" 
-                  onClick={() => setPrompt(ex)}
-                >
-                  "{ex}"
-                </button>
-              ))}
-            </div>
-
             {/* Prompt Textarea */}
             <textarea
               className="prompt-textarea"
-              rows="3"
+              rows="2"
               placeholder="Describe what you want to create..."
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
@@ -235,10 +216,10 @@ export default function Sidebar({
                 onClick={onEnhancePrompt}
                 disabled={isEnhancing || !prompt.trim()}
                 title="Use LLM to automatically enhance and expand prompt detail"
-                style={{ padding: '8px 14px', fontSize: '0.8rem' }}
+                style={{ padding: '8px 13px', fontSize: '0.78rem' }}
               >
                 <Wand2 size={14} />
-                <span>{isEnhancing ? 'Enhancing...' : '✨ Magic AI Enhance'}</span>
+                <span>{isEnhancing ? 'Enhancing...' : '✨ Magic Enhance'}</span>
               </button>
 
               <button 
@@ -258,9 +239,17 @@ export default function Sidebar({
         {activeTab === 'image-to-image' && (
           <form onSubmit={onGenerateImageToImage} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {previewUrl ? (
-              <div className="preview-thumb">
+              <div className="preview-thumb-strip">
                 <img src={previewUrl} alt="Upload preview" />
-                <button type="button" className="remove-thumb" onClick={removeSelectedFile}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {selectedFile?.name || 'Image ready'}
+                  </div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                    Ready to remix
+                  </div>
+                </div>
+                <button type="button" className="remove-thumb" onClick={removeSelectedFile} title="Remove image">
                   <X size={14} />
                 </button>
               </div>
@@ -271,12 +260,14 @@ export default function Sidebar({
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
               >
-                <Upload size={20} style={{ color: 'var(--accent-purple)', marginBottom: '4px' }} />
-                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  Drop an image or click to upload
-                </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  Supports PNG, JPG, WEBP
+                <Upload size={18} style={{ color: 'var(--accent-purple)', flexShrink: 0 }} />
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    Upload or drop a photo
+                  </div>
+                  <div style={{ fontSize: '0.69rem', color: 'var(--text-muted)' }}>
+                    PNG, JPG, WEBP
+                  </div>
                 </div>
                 <input 
                   type="file" 
@@ -291,7 +282,7 @@ export default function Sidebar({
             <textarea
               className="prompt-textarea"
               rows="2"
-              placeholder="How would you like to transform this image?"
+              placeholder="How should we transform this image? (e.g. cartoon, cyberpunk neon)"
               value={transformPrompt}
               onChange={(e) => setTransformPrompt(e.target.value)}
             />
@@ -303,7 +294,7 @@ export default function Sidebar({
                 onClick={onEnhancePrompt}
                 disabled={isEnhancing || !transformPrompt.trim()}
                 title="Use LLM to enhance transformation prompt"
-                style={{ padding: '8px 14px', fontSize: '0.8rem' }}
+                style={{ padding: '8px 13px', fontSize: '0.78rem' }}
               >
                 <Wand2 size={14} />
                 <span>{isEnhancing ? 'Enhancing...' : '✨ Magic AI'}</span>
