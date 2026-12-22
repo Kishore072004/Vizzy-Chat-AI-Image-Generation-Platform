@@ -1,7 +1,10 @@
 __pycache__/
 *.py[cod]
+.pytest_cache/
+test_ci_*.db
 venv/
 static/generated/
 frontend/node_modules/
 frontend/dist/
 .env
+

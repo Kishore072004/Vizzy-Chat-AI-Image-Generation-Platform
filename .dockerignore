@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.git/
+.github/
+.env
+vizzy_chat.db
+docs/
+tests/
+static/generated/
+frontend/node_modules/
+frontend/dist/
+transformed_test_image.png
+test_proxy.py
